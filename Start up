@@ -1,0 +1,139 @@
+User Signup
+  ↓
+Device Fingerprint + IP Reputation
+  ↓
+Auth Provider (Apple / Google / Email)
+  ↓
+Trust Score Generated
+  ↓
+Feature Access Level Assigned
+
+POST /verify/content
+{
+  "type": "audio | video | image",
+  "hash": "sha256",
+  "user_id": "UUID"
+}
+
+{
+  "status": "approved",
+  "risk_score": 0.03,
+  "copyright_conflict": false,
+  "allowed_actions": ["mix", "master", "publish"]
+}
+
+Search Query
+  ↓
+License Filter Engine
+  ↓
+Trend Scoring AI
+  ↓
+In-App Preview
+  ↓
+Auto Attribution Generator (if required)
+
+GET /assets/search?q=dark+trap+808&license=cc0
+
+GET /system/model-status
+
+{
+  "mix_model": "v2.4.1",
+  "vocal_model": "v3.1.0",
+  "beat_model": "v1.9.7",
+  "status": "stable"
+}
+
+User Opens Feature
+  ↓
+AI Detects Skill Level
+  ↓
+Guided Actions Highlighted
+  ↓
+User Completes Task
+  ↓
+Next Feature Unlocks
+
+GET /tutorial/next-step?user_id=UUID&feature=mix_master POST /collab/create
+POST /collab/invite
+POST /collab/upload-stem
+GET  /collab/version-history
+
+Image Upload
+  ↓
+Pose + Depth Estimation
+  ↓
+Motion Style Transfer
+  ↓
+Video Diffusion
+  ↓
+Music Sync
+
+POST /video/from-image
+{
+  "image": "file",
+  "motion_style": "cinematic slow pan",
+  "music_sync": true
+}
+
+{
+  "app_store_safe": true,
+  "notes": "Compliant with Apple 3.1.2, 4.2"
+}
+
+users (
+  id UUID PRIMARY KEY,
+  email TEXT,
+  username TEXT,
+  trust_level INT,
+  created_at TIMESTAMP
+)
+
+projects (
+  id UUID,
+  user_id UUID,
+  type TEXT, -- music / video
+  status TEXT,
+  created_at TIMESTAMP
+)
+
+files (
+  id UUID,
+  project_id UUID,
+  file_type TEXT,
+  fingerprint TEXT,
+  storage_url TEXT
+)
+
+collabs (
+  id UUID,
+  project_id UUID,
+  user_id UUID,
+  role TEXT
+)
+
+subscriptions (
+  user_id UUID,
+  status TEXT,
+  renewal_date TIMESTAMP
+)
+
+[ Mic ]   [ Beats ]
+[ Mixer ] [ Video ]
+[ Collab ] [ Protect ]
+
+POST /audio/mix-master
+POST /audio/stems
+POST /audio/live-record
+
+POST /vocal/autotune
+POST /vocal/repair
+POST /vocal/add-lyrics
+
+POST /beat/generate
+
+POST /video/from-image
+POST /video/create
+
+POST /collab/create
+POST /collab/invite
+POST /collab/upload
